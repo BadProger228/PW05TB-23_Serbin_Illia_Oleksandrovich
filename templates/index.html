@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Electricity Calculator</title>
+
+<style>
+body{
+font-family:Arial;
+margin:40px;
+}
+
+input{
+display:block;
+margin-bottom:10px;
+padding:8px;
+width:200px;
+}
+
+button{
+padding:10px;
+background:#4CAF50;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+pre{
+background:#f4f4f4;
+padding:15px;
+margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 style="color:#4CAF50">Electricity Calculator</h1>
+
+<p>
+Веб калькулятор для порівняння надійності систем електропередачі
+та збитків від перерв живлення.
+</p>
+
+<form action="/calculate" method="POST">
+
+<input type="number" step="any" name="w" placeholder="w">
+
+<input type="number" step="any" name="tw" placeholder="tв">
+
+<input type="number" step="any" name="kp" placeholder="kп">
+
+<input type="number" step="any" name="Zpera" placeholder="Зпер.а">
+
+<input type="number" step="any" name="Zperp" placeholder="Зпер.п">
+
+<button type="submit">Calculate</button>
+
+</form>
+
+{{if .}}
+<pre>{{.Text}}</pre>
+{{end}}
+
+</body>
+</html>
